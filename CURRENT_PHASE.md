@@ -1,6 +1,6 @@
 # DMRestore phase checkpoint
 
-This is the authoritative local record of current development scope under [AGENTS.md](AGENTS.md). The latest owner authorization covers private instruction updates only. After verification, stop and wait for a separate prompt authorizing Phase 2B.
+This is the authoritative local record of current development scope under [AGENTS.md](AGENTS.md). The owner authorized Phase 2B targeted research, a synthetic offline prototype, local testing, independent review, and preparation of a future validation plan. That work is complete. No further phase or live test is authorized.
 
 ## Phase status
 
@@ -10,19 +10,14 @@ This is the authoritative local record of current development scope under [AGENT
 | Phase 2 | **INVESTIGATION COMPLETE** and independently reviewed. [Completion report](docs/phase-2-completion-report.md). |
 | Original feasibility gate | **BLOCKED**. [ADR 0002](docs/decisions/0002-phase-2-feasibility-gate.md) records the original decision. |
 | Phase 3 | **NOT STARTED**. |
-| Phase 2B | **PROPOSED / NOT AUTHORIZED**. |
+| Phase 2B | **COMPLETE — OFFLINE PASS**. Strict build, manifest inspection, 53 core tests, 29 WebKit DOM/native-input assertions, and 8 loopback HTTP checks passed. Independent review found no Critical or High defects and confirmed resolution of both Medium findings. [Completion report](docs/phase-2b-completion-report.md). |
 
-## Next proposed milestone — Phase 2B experimental feasibility and proof-of-concept investigation
+## Phase 2B outcome and next decision
 
-- Resolve specific technical uncertainties about eligible desktop cases, available destination information, and browser behavior.
-- Record technical evidence separately from platform authorization, production readiness, store eligibility, and public distribution.
-- Evaluate independently designed approaches and develop minimal synthetic proofs of concept only within the scope of a future authorization.
-- Prepare controlled manual validation procedures for separate approval before any live observation or testing.
-- Assess security, privacy, and maintenance implications for each approach.
-- Re-evaluate the feasibility gate and document which activities each open risk blocks.
+The [URL-only prototype](experiments/phase-2b/README.md) builds and runs in the offline WebKit harness. Installed Chromium extension compatibility remains **NOT VERIFIED** because Chrome Stable was unavailable. Live compatibility, a useful eligible recipient data source, and platform authorization remain **NOT VERIFIED**. Live extension validation and product progression remain **BLOCKED**. The owner can reproduce the local checks and separately decide whether to authorize the manual observation procedure in the completion report.
 
-The [feasibility assessment](docs/phase-2/feasibility.md) and [risk register](docs/risk-register.md) record the unresolved eligible desktop case, data source, and platform permission. The previous WebKit fixture passed 26 synthetic assertions. Its result does not establish live compatibility or permission. The new methodology allows separately authorized offline research while those questions remain open. The [manual observation plan](docs/phase-2/observation-plan.md) remains unexecuted and requires separate authorization.
+The [feasibility assessment](docs/phase-2/feasibility.md) preserves the earlier gate and the [risk register](docs/risk-register.md) records the scoped new evidence. Reopen the gate only when the required live evidence and review exist. The manual comparison and live-extension plan remain unexecuted.
 
 ## Stop and recovery
 
-Phase 2B execution, experiments, technical implementation, and live Instagram work are outside the current authorization. On resumption, read this checkpoint and the latest owner instruction before choosing work. Reopen the product gate only after new evidence and review. No next phase starts on the basis of this proposal alone.
+Stop here. On resumption, read the latest owner instruction and this checkpoint before selecting work. Live Instagram access, account observation, non-public platform state, production implementation, publication, and Phase 3 remain outside this authorization. The owner temporarily tracked the two instruction files. Both remain tracked, and the checkpoint edit is unstaged. Preserve their tracking state and avoid staging or publishing them.

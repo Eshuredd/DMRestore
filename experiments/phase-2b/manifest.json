@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "DMRestore Phase 2B Synthetic Inbox",
+  "description": "Offline experiment for an independently authored synthetic messaging page.",
+  "version": "0.1.0",
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1:4173/__dmrestore_phase2b__/*"],
+      "js": ["restore.js"],
+      "all_frames": false,
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ]
+}

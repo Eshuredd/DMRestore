@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMRestore synthetic inbox</title>
+<link rel="stylesheet" href="/__dmrestore_phase2b__/fixture.css">
+<header>
+  <h1>Synthetic inbox</h1>
+  <p>Local test messages. Restored controls open a local receipt for the listed test destination.</p>
+</header>
+<nav aria-label="Test conversations">
+  <button type="button" id="show-first" aria-pressed="false">First conversation</button>
+  <button type="button" id="show-second" aria-pressed="false">Second conversation</button>
+  <button type="button" id="add-message">Insert test message</button>
+  <button type="button" id="leave-route">Leave inbox route</button>
+</nav>
+<main data-dmr-fixture="phase-2b" aria-label="Test messages"></main>
+<pre id="test-result" hidden></pre>
+<script src="/__dmrestore_phase2b__/fixture.js"></script>
+</html>

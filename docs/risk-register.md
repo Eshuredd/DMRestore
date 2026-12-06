@@ -38,3 +38,14 @@ Updated December 5, 2026 Pacific. The Phase 1 ratings above remain the baseline.
 | R09 — IP | Competitor metadata supplies no verified reuse license. Low / High / High | [Competitive assessment](phase-2/competitive-assessment.md) | Preserve independent provenance. No third-party material used. License and naming clearance remain open | Affected reuse and release |
 | R13 — URL safety | Initial host, final destination and eligible action can diverge. Medium / Critical / High | [Navigation data map](phase-2/browser-and-data.md) | Preserve native safety paths, minimize requests, revalidate source view, review permitted URL types. Redirect safety cannot be presumed | Approved action design and release |
 | R16 — Product usefulness | Existing native links and sender fallbacks could eliminate the need for a recipient extension. Unknown / High / High | [Competitive assessment](phase-2/competitive-assessment.md) | Require a specific supported user task and compare it with native behavior. No measurable improvement shown | GO or NARROW decision |
+
+## Phase 2B evidence
+
+Updated December 6, 2026 Pacific. [Offline results and review](phase-2b-completion-report.md).
+
+| Risk | New evidence | Remaining gate |
+| --- | --- | --- |
+| R01/R12/R16 | Synthetic fixtures demonstrated restoration when they supplied an eligible destination. Native existing links were left in place. | Live source, eligibility, authorization and useful differentiation remain unverified. Blocks live extension work and product progression. |
+| R02/R05/R11 | Tests demonstrated scoped observation, route cleanup, bounded fixture work and recovery when the fixture exceeded its cap. | No installed browser injection, permissions or real page performance measurements. Blocks compatibility and production claims. |
+| R04/R13 | Trusted native test events requested only a loopback receipt after validation. Invalid, stale, script-triggered, and unsupported actions were rejected. No private or external fixture data was used. | Live page trust, URL semantics, native safety, consent and actual browser disclosure still require independent evidence. Blocks live validation and release. |
+| R08/R14 | Reproducible two-file MV3 output uses one locked compile-time dependency. The system WebKit harness passed scoped DOM tests. | Chrome Stable was unavailable. Store and target browser results are unverified. Blocks packaged compatibility claims and distribution. |
