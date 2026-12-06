@@ -15,3 +15,5 @@ test-results/
 private-artifacts/
 browser-profiles/
 *.har
+AGENTS.md
+/CURRENT_PHASE.md

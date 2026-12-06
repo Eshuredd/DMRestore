@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DMRestore synthetic DOM experiment</title>
+<main>
+  <h1>Synthetic DOM experiment</h1>
+  <section id="fixture" aria-label="Test view"></section>
+  <pre id="result" aria-live="polite">Running</pre>
+</main>
+<script>
+"use strict";
+
+// This local fixture constructs its own data, routes and controls.
+// An accepted activation increments a counter. There is no link navigation.
+const fixture = document.querySelector("#fixture");
+const output = document.querySelector("#result");
+const primary = "https://target.invalid/document";
+const alternate = "https://other.invalid/resource";
+const results = [];
+let activations = 0;
+let changes = 0;
+let browserRouteEvents = 0;
+let rendered;
+
+function assert(label, condition) {
+  results.push({ label, pass: Boolean(condition) });
+}
+
+function changeRoute(route, replace = false) {
+  const next = location.origin === "https://fixture.invalid" ? route : "#" + route;
+  if (replace) history.replaceState(null, "", next);
+  else history.pushState(null, "", next);
+}
+
+function currentRoute() {
+  return location.origin === "https://fixture.invalid"
+    ? location.pathname
+    : location.hash.slice(1);
+}
+
+function setView(name, { target, state = "available", kind = "url" } = {}) {
+  const source = document.createElement("div");
+  source.className = "candidate";
+  source.dataset.view = name;
+  source.dataset.kind = kind;
+  source.dataset.state = state;
+  if (target !== undefined) source.dataset.target = target;
+  fixture.replaceChildren(source);
+  return source;
+}
+
+function targetFor(source) {
+  const target = source.dataset.target;
+  // Apply a conservative raw-input check before the URL parser can normalize it.
+  if (!target || !/^https:\/\/[^/?#@]+(?:[/?#]|$)/i.test(target)) return null;
+  if (/[\s\u0000-\u001F\u007F\\]/u.test(target)) return null;
+  try {
+    const parsed = new URL(target);
+    if (parsed.protocol === "https:" && parsed.hostname && !parsed.username && !parsed.password) {
+      return parsed.href;
+    }
+  } catch {
+    // The fixture rejects malformed targets.
+  }
+  return null;
+}
+
+function eligible() {
+  const route = currentRoute();
+  if (!/^\/views\/(first|second)$/.test(route)) return null;
+  const sources = fixture.querySelectorAll(".candidate");
+  if (sources.length !== 1) return null;
+  const source = sources[0];
+  if (route !== "/views/" + source.dataset.view
+      || source.dataset.state !== "available"
+      || source.dataset.kind !== "url") return null;
+  const target = targetFor(source);
+  return target ? { source, target } : null;
+}
+
+function cleanup() {
+  if (!rendered) return;
+  rendered.controller.abort();
+  rendered.button.remove();
+  rendered = undefined;
+}
+
+function reconcile() {
+  const candidate = eligible();
+  if (candidate && rendered?.source === candidate.source && rendered.target === candidate.target) return;
+  cleanup();
+  if (!candidate) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Open synthetic destination";
+  const controller = new AbortController();
+  button.addEventListener("click", () => {
+    const latest = eligible();
+    if (button.isConnected && latest?.source === candidate.source && latest.target === candidate.target) {
+      activations++;
+    }
+  }, { signal: controller.signal });
+  rendered = { ...candidate, button, controller };
+  fixture.append(button);
+}
+
+const observer = new MutationObserver(() => {
+  changes++;
+  reconcile();
+});
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+const count = () => fixture.querySelectorAll("button").length;
+
+async function run() {
+  changeRoute("/outside", true);
+  setView("first", { target: primary });
+  reconcile();
+  assert("Outside route rejects candidate", count() === 0);
+
+  changeRoute("/views/first");
+  setView("first");
+  observer.observe(fixture, {
+    childList: true, subtree: true, attributes: true,
+    attributeFilter: ["data-view", "data-kind", "data-state", "data-target"]
+  });
+  reconcile();
+  assert("Missing target creates no control", count() === 0);
+
+  const source = setView("first", { target: primary });
+  await settle();
+  const first = rendered?.button;
+  assert("Lazy insertion renders named native button", first?.textContent === "Open synthetic destination");
+  reconcile();
+  assert("Reconciliation keeps one control", count() === 1 && rendered?.button === first);
+  first?.click();
+  assert("Activation of current fixture records one decision", activations === 1);
+
+  source.dataset.target = alternate;
+  first?.click();
+  assert("Activation rejects stale target before observer delivery", activations === 1);
+  await settle();
+  assert("Target update removes stale control", count() === 1 && !first?.isConnected);
+
+  const beforeRoute = { changes, activations };
+  const routeButton = rendered?.button;
+  const onPopState = () => browserRouteEvents++;
+  addEventListener("popstate", onPopState);
+  changeRoute("/views/second", true);
+  routeButton?.click();
+  await settle();
+  removeEventListener("popstate", onPopState);
+  assert("Route-only replaceState triggers neither fixture observer nor popstate",
+    changes === beforeRoute.changes && browserRouteEvents === 0 && routeButton?.isConnected);
+  assert("Activation rejects stale route before reconciliation", activations === beforeRoute.activations);
+  // This is an explicit test step simulating an independent route signal.
+  reconcile();
+  assert("Reconciliation clears old view after route change", count() === 0 && !routeButton?.isConnected);
+
+  setView("second", { target: primary });
+  await settle();
+  const second = rendered?.button;
+  changeRoute("/outside");
+  reconcile();
+  assert("Exit removes the current control", count() === 0 && !second?.isConnected);
+  second?.click();
+  assert("Detached control cannot record activation", activations === 1);
+
+  changeRoute("/views/first");
+  const rejected = [
+    "http://target.invalid/", "//target.invalid/", "javascript:void(0)",
+    "data:text/plain,fixture", "file:///synthetic", "https:///target.invalid/",
+    "https://name:secret@target.invalid/", "https://@target.invalid/",
+    "https://target.invalid\\other.invalid/", "https://target.invalid/\nnext"
+  ];
+  setView("first");
+  for (const target of rejected) {
+    setView("first", { target });
+    reconcile();
+    assert("Rejected synthetic URL case " + (rejected.indexOf(target) + 1), count() === 0);
+  }
+  setView("first", { target: primary, state: "disabled" });
+  reconcile();
+  assert("Explicit disabled state suppresses control", count() === 0);
+  setView("first", { target: primary, kind: "postback" });
+  reconcile();
+  assert("Unsupported action kind suppresses control", count() === 0);
+  fixture.append(setView("first", { target: primary }).cloneNode());
+  reconcile();
+  assert("Ambiguous view suppresses control", count() === 0);
+
+  observer.disconnect();
+  cleanup();
+  const beforeDisconnect = changes;
+  setView("first", { target: primary });
+  await settle();
+  assert("Disconnect stops processing later mutations", changes === beforeDisconnect && count() === 0);
+}
+
+run().catch((error) => {
+  assert(error.name + ": " + error.message, false);
+}).finally(() => {
+  const passed = results.filter(({ pass }) => pass).length;
+  const summary = passed + "/" + results.length + " passed";
+  output.textContent = [summary, ...results.map(({ label, pass }) =>
+    (pass ? "PASS " : "FAIL ") + label)].join("\n");
+  output.dataset.status = passed === results.length ? "pass" : "fail";
+  output.dataset.routeMode = location.origin === "https://fixture.invalid" ? "pathname" : "fragment";
+});
+</script>
+</html>

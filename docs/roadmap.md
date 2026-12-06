@@ -14,6 +14,8 @@ Date: 2026-12-05 (America/Los_Angeles). This is a gated proposal, not authorizat
 
 ## Phase 2 — Technical feasibility investigation and policy validation
 
+**Current gate: BLOCKED.** Meta documents unavailable web/desktop formats, and no supported eligible missing-URL source or recipient extension authorization was established. See the [Phase 2 decision](decisions/0002-phase-2-feasibility-gate.md). The [manual observation plan](phase-2/observation-plan.md) requires separate approval if needed.
+
 - **Objective:** decide whether a useful permitted subset can work, beginning with URL controls.
 - **Dependencies:** Phase 1 accepted and explicit Phase 2 instruction. Live observations additionally require an authorized, data-safe plan and sufficient governing-terms/action-path clearance; instruction alone is not permission to bypass controls.
 - **Deliverables:** capability matrix, governing-terms/source refresh, action classification, data/permission map, independently authored synthetic fixtures, feasibility decision with stop/narrow alternatives. Tooling experiments only within newly authorized scope.
@@ -23,6 +25,8 @@ Date: 2026-12-05 (America/Los_Angeles). This is a gated proposal, not authorizat
 - **Roles:** explorer, docs researcher, native architect/feasibility worker, security reviewer equivalent.
 
 ## Phase 3 — Architecture and detailed product specification
+
+**Entry is blocked** until Phase 2 establishes a sufficiently verified and useful scope with an affirmative GO or NARROW decision.
 
 - **Objective:** turn the approved subset into a small design with measurable constraints.
 - **Dependencies:** affirmative Phase 2 feasibility/policy decision and explicit instruction.

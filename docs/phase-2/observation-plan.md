@@ -1,0 +1,17 @@
+# Proposed manual observation for a separate approval
+
+Status **BLOCKED**. This plan was prepared on December 5, 2026 Pacific and was never executed. Owner approval covers the study scope only. A permitted surface and applicable platform terms still need confirmation before any extension reads or changes the page.
+
+| Item | Proposal |
+| --- | --- |
+| Exact question | Is there a useful recipient-visible URL that is already delivered, eligible on desktop and missing only a clickable affordance? Is the discrepancy reproduced in the same controlled message across native clients? |
+| Environment | A volunteer owner operating a dedicated authorized test inbox with an existing, independently authored test conversation and a known benign test destination. Compare the current desktop web UI and official mobile UI. Use a native existing URL message as a positive control and, if already present, an independently known unavailable template as a negative control. |
+| Permitted actions if separately approved | Owner manually views the existing test message on both clients and records whether text, a literal URL, control and any restriction notice are visible. Use normal UI only. No new send, link activation, comments, reactions, configuration change, extension load, or account automation within this plan. If no suitable message already exists, stop and record the missing prerequisite. |
+| Required information | Case ID generated for the study, sender-confirmed abstract action type, client/browser versions, visible presence/absence flags, whether an explicitly visible destination matches the known test URL, and whether native UI indicates unavailability. |
+| Information excluded | Real message bodies, account/thread identifiers, contact names, screenshots, DOM snapshots, browser storage, source/debugger views, private app state, network traffic, auth material, destination or query values, and unrelated messages. |
+| Handling | Record only the categorical summary against synthetic case IDs. Manual comparison of the known destination stays with the owner. Capture no raw evidence or browser profile. |
+| Risks | Accidental exposure of unrelated messages, mistaking an intentional desktop restriction for presentation, accidental action activation, and variability across browser versions/accounts. Include only already-read test cases where practical. Opening a native inbox may still use the network or change read state. Isolate test inputs, leave a control untouched, and report only what was observed. |
+| Expected evidence | A yes/no/unknown report about the visible surface on each client. A positive result supports that specific case only and does not establish programmatic access or platform permission. |
+| Stop conditions | Unknown case provenance, unrelated private data appears, login challenge, platform/browser warning, disabled/unsupported action, insufficient reviewer-safe evidence, any need for hidden data or a live programmatic probe. |
+
+The least costly next step is confirmation from current official documentation or Meta that a precisely described recipient-side feature is supported and permitted. If Meta confirms the action is intentionally unavailable, exclude it. A subsequent authorized observation is useful only when it can distinguish an eligible visible URL from a known unsupported case. Never treat a user's ability to view or click as permission for automated processing.
