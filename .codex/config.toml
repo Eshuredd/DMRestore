@@ -1,0 +1,8 @@
+# DMRestore defaults; preserves global hooks, sandbox and approval settings.
+# CLI 0.174.0 strict-parser verified. Running chat settings are not changed in place.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+
+[agents]
+# Five spawned threads plus the primary: operational cap of six total agents.
+max_concurrent_threads_per_session = 5
